@@ -40,6 +40,7 @@ video.vert{width:min(100%,420px,calc(72vh*9/16));aspect-ratio:9/16}
 .note{background:linear-gradient(90deg,var(--p),var(--r));color:#fff;border-radius:18px;padding:14px 18px;font-size:1.1rem;animation:pop .6s}
 .card.new{border-color:var(--r);animation:pop .8s}
 @keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+button.alt{background:var(--s);color:#082f49}
 small{color:var(--mut)}
 </style>
 </head>
@@ -146,7 +147,11 @@ function route(){
     [{id:"start",name:"Старт игры (вступление)",tag:"СТАРТ"}].concat(VIDEOS.map((x,i)=>({id:x.id,name:x.name,tag:"№"+(i+1)}))).forEach((x,i)=>{const c=document.createElement("div");c.className="card qc";
       c.innerHTML=`<div class="badge">${x.tag}</div><div class="qwrap"></div><h3>${x.name}</h3>`;$("qrs").appendChild(c);
       try{const cv=drawQR(base()+"#"+x.id);c.querySelector(".qwrap").appendChild(cv);
-        const a=document.createElement("a");a.className="btn alt";a.textContent="Скачать PNG";a.download="qr-"+x.id+".png";a.href=cv.toDataURL("image/png");c.appendChild(a);}catch(e){}});
+        const a=document.createElement("button");a.type="button";a.className="alt";a.textContent="Скачать PNG";
+        a.onclick=()=>cv.toBlob(b=>{const u=URL.createObjectURL(b),t=document.createElement("a");t.href=u;t.download="qr-"+x.id+".png";document.body.appendChild(t);t.click();setTimeout(()=>{URL.revokeObjectURL(u);t.remove()},1500)},"image/png");
+        const o=document.createElement("button");o.type="button";o.className="alt";o.style.marginLeft="8px";o.textContent="Открыть";
+        o.onclick=()=>cv.toBlob(b=>{window.open(URL.createObjectURL(b),"_blank")},"image/png");
+        c.appendChild(a);c.appendChild(o);}catch(e){}});
   }else{$("home").classList.add("on");renderList();}
   window.scrollTo(0,0);
 }
