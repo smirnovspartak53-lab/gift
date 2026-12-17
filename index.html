@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Поздравления для тебя</title>
+<meta name="claude:search" content="Праздничная страница с видео-поздравлениями для любимой девушки. Три QR-кода ведут на три разных видео. Фиолетовые, красные, белые и небесно-голубые тона, плавающие сердечки. Похоже на открытку-сюрприз.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--p:#6d28d9;--p2:#a78bfa;--r:#e11d48;--s:#38bdf8;--ha:#6d28d9;--hb:#e11d48;--bg:#f5f3ff;--card:#fff;--tx:#2e1065;--mut:#6b5b95;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a0b3a;--card:#2a1558;--tx:#fff;--mut:#c4b5fd;--ha:#c4b5fd;--hb:#fb7185}}
+:root[data-theme="dark"]{--bg:#1a0b3a;--card:#2a1558;--tx:#fff;--mut:#c4b5fd;--ha:#c4b5fd;--hb:#fb7185}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;font-family:Georgia,"Times New Roman",serif;background:var(--bg);color:var(--tx);min-height:100vh;
+background-image:radial-gradient(circle at 15% 10%,color-mix(in srgb,var(--s) 35%,transparent),transparent 40%),radial-gradient(circle at 90% 85%,color-mix(in srgb,var(--r) 22%,transparent),transparent 40%)}
+main{max-width:760px;margin:0 auto;padding:32px 20px 60px;text-align:center;position:relative;z-index:1}
+h1{font-size:clamp(2.2rem,8vw,3.6rem);margin:.2em 0;background:linear-gradient(90deg,var(--ha),var(--hb));-webkit-background-clip:text;background-clip:text;color:transparent}
+p.lead{color:var(--mut);font-size:1.15rem;line-height:1.6}
+.heart{color:var(--r);font-size:3rem;animation:b 1.4s infinite}
+@keyframes b{50%{transform:scale(1.2)}}
+.grid{display:grid;gap:16px;margin:28px 0}
+.card{background:var(--card);border-radius:22px;padding:22px;box-shadow:0 10px 30px rgba(109,40,217,.18);border:2px solid transparent;text-align:left}
+.card h3{margin:0 0 6px}
+a.btn,button{display:inline-block;background:linear-gradient(90deg,var(--p),var(--r));color:#fff;border:0;border-radius:999px;padding:12px 26px;font:inherit;text-decoration:none;cursor:pointer;margin-top:10px}
+a.btn.alt{background:var(--s);color:#082f49}
+iframe{display:block;margin:0 auto;width:min(100%,420px,calc(72vh*9/16));aspect-ratio:9/16;border:0;border-radius:18px;background:#000}
+video{display:block;margin:0 auto;max-width:100%;max-height:72vh;border-radius:18px;background:#000}
+.ph{aspect-ratio:16/9;border-radius:18px;background:linear-gradient(135deg,var(--p),var(--s));color:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;padding:16px}
+.qrs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.qrs .card{text-align:center}.qr{display:flex;justify-content:center;background:#fff;padding:10px;border-radius:12px}
+.hd{display:none}.hd.on{display:block}
+.fl{position:fixed;bottom:-40px;color:var(--r);opacity:.5;animation:up linear infinite;pointer-events:none}
+@keyframes up{to{transform:translateY(-110vh) rotate(30deg)}}
+.qc{text-align:center}.badge{display:inline-block;background:linear-gradient(90deg,var(--p),var(--r));color:#fff;border-radius:999px;padding:4px 16px;margin-bottom:12px;font-weight:bold}
+.qwrap{padding:10px;border-radius:22px;border:4px solid transparent;background:linear-gradient(#fff,#fff) padding-box,linear-gradient(135deg,var(--s),var(--p),var(--r)) border-box}
+.qwrap canvas{width:100%;display:block;border-radius:12px}
+video{object-fit:contain}
+video.land{width:100%;aspect-ratio:16/9}
+video.vert{width:min(100%,420px,calc(72vh*9/16));aspect-ratio:9/16}
+.note{background:linear-gradient(90deg,var(--p),var(--r));color:#fff;border-radius:18px;padding:14px 18px;font-size:1.1rem;animation:pop .6s}
+.card.new{border-color:var(--r);animation:pop .8s}
+@keyframes pop{0%{transform:scale(.9);opacity:0}60%{transform:scale(1.04)}100%{transform:scale(1);opacity:1}}
+small{color:var(--mut)}
+</style>
+</head>
+<body>
+<main>
+<section id="home" class="hd">
+  <div class="heart">❤</div>
+  <h1>Это тебе</h1>
+  <p class="lead">Люди, которые тебя любят, записали для тебя тёплые слова. Отсканируй QR-код — и открой своё поздравление.</p>
+  <div class="grid" id="list"></div>
+  <p><small><a href="#intro" style="color:var(--p)">▶ Пересмотреть вступительное обращение</a></small></p>
+</section>
+
+<section id="video" class="hd">
+  <h1 id="vt"></h1>
+  <div id="vbox"></div>
+  <a class="btn" id="vlink" target="_blank" rel="noopener" style="display:none">▶ Не играет? Открыть видео на Google Диске</a><br>
+  <p class="lead" id="vtext"></p>
+  <a class="btn alt" id="vback" href="#home">← На главную</a>
+</section>
+
+<section id="qr" class="hd">
+  <h1>QR-коды</h1>
+  <p class="lead">Первый код СТАРТ запускает вступление (один раз), остальные открывают свои видео.</p>
+  <div class="qrs" id="qrs"></div>
+  <small>Эта страница не видна на главной — открывай её по ссылке с #qr.</small>
+</section>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+// ВСТАВЬ ССЫЛКИ НА СВОИ ВИДЕО (mp4) и имена. Пока src пустой — показывается заглушка.
+const VIDEOS=[
+ {id:"video-1",name:"Поздравление от мамы",text:"Тёплые слова специально для тебя ❤",src:"videos/1.mp4",ratio:"land"},
+ {id:"video-2",name:"Поздравление от бабушки",text:"Самые тёплые и добрые пожелания!",src:"videos/2.mp4",ratio:"vert"},
+ {id:"video-3",name:"Поздравление от Бро",text:"Слова поддержки от самого надёжного человека.",src:"videos/3.mp4",ratio:"land"},
+ {id:"video-4",name:"Поздравление от меня",text:"Самое главное — напоследок ❤",src:"videos/4.mp4",ratio:"land"}
+];
+const $=id=>document.getElementById(id);
+const base=()=>location.href.split("#")[0];
+const driveId=u=>{u=u||"";const m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/)||u.match(/[?&]id=([\w-]+)/);return m?m[1]:""};
+const ORDERED=false; // true = видео открываются строго по порядку (сначала код №1, потом №2...)
+const KEY="unlocked-v1",IKEY="intro-v1";let fresh=null;
+const INTRO={name:"Для тебя есть игра 🎮",text:"Посмотри моё обращение — в нём я расскажу, что тебя ждёт. Потом отсканируй QR-коды на коробке: каждый откроет своё видео-сюрприз.",src:"videos/intro.mp4"};
+const introSeen=()=>{try{return !!localStorage.getItem(IKEY)}catch(e){return false}};
+const markIntro=()=>{try{localStorage.setItem(IKEY,"1")}catch(e){}};
+function showVid(v,btn){
+  $("video").classList.add("on");$("vt").textContent=v.name;$("vtext").textContent=v.text;
+  const L=$("vlink");L.style.display=driveId(v.src)?"inline-block":"none";L.href=v.src;$("vback").textContent=btn;
+  $("vbox").innerHTML=driveId(v.src)?`<iframe src="https://drive.google.com/file/d/${driveId(v.src)}/preview" allow="autoplay;fullscreen" allowfullscreen></iframe>`:v.src?`<video class="${v.ratio||""}" controls playsinline preload="metadata" src="${v.src}"></video>`:`<div class="ph"><div style="font-size:3rem">🎬</div><div>Здесь появится видео</div></div>`;
+}
+const getOpen=()=>{try{return JSON.parse(localStorage.getItem(KEY))||[]}catch(e){return []}};
+const isOpen=id=>getOpen().includes(id);
+const unlock=id=>{try{const a=getOpen();if(!a.includes(id)){a.push(id);localStorage.setItem(KEY,JSON.stringify(a))}}catch(e){}};
+function drawQR(text){
+  const tmp=document.createElement("div");
+  const q=new QRCode(tmp,{text:text,width:200,height:200,correctLevel:QRCode.CorrectLevel.H});
+  const m=q._oQRCode,n=m.getModuleCount(),qz=3,ms=Math.ceil(1200/(n+2*qz)),S=ms*(n+2*qz);
+  const c=document.createElement("canvas");c.width=c.height=S;const x=c.getContext("2d");
+  x.fillStyle="#fff";x.fillRect(0,0,S,S);
+  const g=x.createLinearGradient(0,0,S,S);g.addColorStop(0,"#5b21b6");g.addColorStop(1,"#be123c");
+  const eye=(r,k)=>(r<7&&k<7)||(r<7&&k>=n-7)||(r>=n-7&&k<7);
+  const mid=n/2,hole=n*0.11;
+  x.fillStyle=g;
+  for(let r=0;r<n;r++)for(let k=0;k<n;k++){
+    if(!m.isDark(r,k)||eye(r,k))continue;
+    if(Math.abs(r+.5-mid)<hole&&Math.abs(k+.5-mid)<hole)continue;
+    x.beginPath();x.arc((k+qz)*ms+ms/2,(r+qz)*ms+ms/2,ms*0.47,0,7);x.fill();
+  }
+  [[0,0],[0,n-7],[n-7,0]].forEach(([r,k])=>{
+    const X=(k+qz)*ms,Y=(r+qz)*ms;
+    x.strokeStyle=g;x.lineWidth=ms;x.beginPath();x.roundRect(X+ms/2,Y+ms/2,6*ms,6*ms,ms*1.8);x.stroke();
+    x.fillStyle="#e11d48";x.beginPath();x.roundRect(X+2*ms,Y+2*ms,3*ms,3*ms,ms);x.fill();
+  });
+  x.fillStyle="#e11d48";x.textAlign="center";x.textBaseline="middle";
+  x.font=(hole*2*ms*0.8)+"px serif";x.fillText("\u2764",S/2,S/2+ms*0.2);
+  return c;
+}
+function renderList(){
+  const n=VIDEOS.filter(v=>isOpen(v.id)).length;
+  const f=fresh;fresh=null;$("list").innerHTML=(f?`<div class="note">${f.msg}</div>`:"")+(n==0?`<p class="lead">Пока ничего не открыто. Отсканируй первый QR-код на коробке ✨</p>`:`<p class="lead">Открыто: ${n} из ${VIDEOS.length}</p>`)+VIDEOS.map((v,i)=>isOpen(v.id)?`<div class="card${f&&f.id===v.id?" new":""}"><h3>💌 ${i+1}. ${v.name}</h3><a class="btn" href="#watch-${i+1}">Смотреть</a></div>`:`<div class="card" style="opacity:.65"><h3>🔒 ${i+1}. Сюрприз закрыт</h3><small>Отсканируй QR-код №${i+1} на коробке</small></div>`).join("");
+}
+
+function route(){
+  const h=location.hash.slice(1)||"home";
+  if(h==="reset"){try{localStorage.removeItem(KEY);localStorage.removeItem(IKEY)}catch(e){}location.hash="home";return}
+  ["home","video","qr"].forEach(s=>$(s).classList.remove("on"));
+  if(h==="start"||h==="intro"){
+    if(h==="start"&&introSeen()){history.replaceState(null,"","#home");route();return}
+    markIntro();showVid(INTRO,"Начать игру →");window.scrollTo(0,0);return;
+  }
+  const wm=h.match(/^watch-(\d+)$/);
+  if(wm){
+    const v=VIDEOS[+wm[1]-1];
+    if(!v||!isOpen(v.id)){history.replaceState(null,"","#home");route();return}
+    showVid(v,"← На главную");
+  }else if(VIDEOS.some(x=>x.id===h)){
+    const v=VIDEOS.find(x=>x.id===h),i=VIDEOS.indexOf(v);
+    if(ORDERED&&i>0&&!isOpen(VIDEOS[i-1].id)){fresh={msg:"🔒 Сначала отсканируй QR-код №"+i+"."};}
+    else{const was=isOpen(v.id);unlock(v.id);fresh={id:v.id,msg:was?"Сюрприз №"+(i+1)+" уже открыт ✨":"🎉 Открыт сюрприз №"+(i+1)+"! Нажми «Смотреть»."};}
+    history.replaceState(null,"","#home");route();return;
+  }else if(h==="qr"){
+    $("qr").classList.add("on");$("qrs").innerHTML="";
+    [{id:"start",name:"Старт игры (вступление)",tag:"СТАРТ"}].concat(VIDEOS.map((x,i)=>({id:x.id,name:x.name,tag:"№"+(i+1)}))).forEach((x,i)=>{const c=document.createElement("div");c.className="card qc";
+      c.innerHTML=`<div class="badge">${x.tag}</div><div class="qwrap"></div><h3>${x.name}</h3>`;$("qrs").appendChild(c);
+      try{const cv=drawQR(base()+"#"+x.id);c.querySelector(".qwrap").appendChild(cv);
+        const a=document.createElement("a");a.className="btn alt";a.textContent="Скачать PNG";a.download="qr-"+x.id+".png";a.href=cv.toDataURL("image/png");c.appendChild(a);}catch(e){}});
+  }else{$("home").classList.add("on");renderList();}
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",route);route();
+
+for(let i=0;i<14;i++){const e=document.createElement("div");e.className="fl";e.textContent=["❤","✦","♡"][i%3];
+ e.style.left=Math.random()*100+"vw";e.style.fontSize=14+Math.random()*22+"px";
+ e.style.animationDuration=9+Math.random()*10+"s";e.style.animationDelay=-Math.random()*15+"s";
+ e.style.color=["var(--r)","var(--s)","var(--p2)"][i%3];document.body.appendChild(e);}
+</script>
+</body>
+</html>
